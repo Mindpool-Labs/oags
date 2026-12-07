@@ -49,9 +49,8 @@ jobs:
 
       - name: Run the test suite
         run: |
-          python3 -m unittest discover -s conformance/tests -t . -v
-          python3 -m unittest discover -s tests -t . -v
-          python3 -m unittest discover -s implementations/reference-verifier -t implementations/reference-verifier -v
+          python3 -m unittest conformance/tests/test_oags_conformance.py tests/test_repository.py tests/test_reference_verifier.py -v
+          (cd implementations/reference-verifier && python3 -m unittest test_oags_verify.py -v)
 
       - name: Check the vector generator is reproducible
         run: |
