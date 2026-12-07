@@ -48,7 +48,10 @@ jobs:
         run: python3 -m pip install jsonschema
 
       - name: Run the test suite
-        run: python3 -m unittest discover -s . -v
+        run: |
+          python3 -m unittest discover -s conformance/tests -t . -v
+          python3 -m unittest discover -s tests -t . -v
+          python3 -m unittest discover -s implementations/reference-verifier -t implementations/reference-verifier -v
 
       - name: Check the vector generator is reproducible
         run: |
