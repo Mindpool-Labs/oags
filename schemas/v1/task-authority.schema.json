@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oags.dev/schemas/v1/task-authority.schema.json",
+  "title": "OAGS task authority record, version 1",
+  "description": "A snapshot of one governed task: its lifecycle state, its grant, its integer budget ledger, and its action attempts. State names are lowercase snake_case in this profile. A runtime maps its own identifiers to these names.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "attempts",
+    "budget",
+    "grant",
+    "org_id",
+    "run_epoch",
+    "schema_version",
+    "state",
+    "task_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-z]+_[0-9a-f]{32}$"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^[a-z]+_[0-9a-f]{32}$"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "created",
+        "ready",
+        "running",
+        "paused_approval",
+        "paused_dependency",
+        "reconcile_needed",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "run_epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "expires_at",
+        "grant_id",
+        "version"
+      ],
+      "properties": {
+        "grant_id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9a-f]{32}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha-256:[0-9a-f]{64}$"
+        },
+        "expires_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}[+-][0-9]{2}:[0-9]{2}$"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "limits",
+        "mode",
+        "reserved",
+        "settled"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "hard_cap",
+            "estimate"
+          ]
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "reserved": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "settled": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "attempt_id",
+          "dispatch_marker_seq",
+          "state"
+        ],
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "pattern": "^[a-z]+_[0-9a-f]{32}$"
+          },
+          "action_id": {
+            "type": "string",
+            "pattern": "^[a-z]+_[0-9a-f]{32}$"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "approval_pending",
+              "ready",
+              "intent_recorded",
+              "dispatching",
+              "acknowledged",
+              "reconcile_needed",
+              "known_no_effect",
+              "succeeded",
+              "failed",
+              "denied",
+              "cancelled"
+            ]
+          },
+          "dispatch_marker_seq": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    }
+  }
+}

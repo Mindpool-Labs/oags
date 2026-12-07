@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oags.dev/schemas/v1/substrate-admission.schema.json",
+  "title": "OAGS substrate admission evidence, version 1",
+  "description": "ExecutionAdmissionEvidenceV1: the exact evidence that admits one execution instance for one run epoch. Derived from the Task Runtime v0.2.1 admission form (Apache-2.0).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adapter_identities",
+    "admission_id",
+    "admission_result",
+    "admitted_at",
+    "boot_generation",
+    "configuration_generation",
+    "execution_profile_acceptance_ref",
+    "execution_profile_ref",
+    "host_subject",
+    "lifecycle_generation",
+    "lifecycle_status_ref",
+    "model_identity",
+    "observations",
+    "org_id",
+    "reason_code",
+    "run_epoch",
+    "runtime_identity",
+    "schema_version",
+    "task_id",
+    "task_requirements_digest",
+    "trusted_time_ref",
+    "valid_until",
+    "workspace_subject"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "admission_id": {
+      "type": "string",
+      "pattern": "^[a-z]+_[0-9a-f]{32}$"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^[a-z]+_[0-9a-f]{32}$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-z]+_[0-9a-f]{32}$"
+    },
+    "run_epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "execution_profile_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9a-f]{32}$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha-256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "execution_profile_acceptance_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "task_requirements_digest": {
+      "type": "string",
+      "pattern": "^sha-256:[0-9a-f]{64}$"
+    },
+    "host_subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "workspace_subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "boot_generation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "configuration_generation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "lifecycle_generation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "lifecycle_status_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "trusted_time_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "runtime_identity": {
+      "$ref": "#/$defs/component"
+    },
+    "model_identity": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/component"
+        }
+      ]
+    },
+    "adapter_identities": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "admitted_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}[+-][0-9]{2}:[0-9]{2}$"
+    },
+    "valid_until": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}[+-][0-9]{2}:[0-9]{2}$"
+    },
+    "admission_result": {
+      "type": "string",
+      "enum": [
+        "admitted",
+        "denied"
+      ]
+    },
+    "reason_code": {
+      "type": "string",
+      "pattern": "^[A-Z_]{1,64}$"
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha-256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assurance_origin",
+        "evidence_ref",
+        "evidence_type",
+        "observed_at",
+        "source",
+        "subject",
+        "valid_from",
+        "valid_until",
+        "verifier_result"
+      ],
+      "properties": {
+        "evidence_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "observed_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}[+-][0-9]{2}:[0-9]{2}$"
+        },
+        "valid_from": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}[+-][0-9]{2}:[0-9]{2}$"
+        },
+        "valid_until": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}[+-][0-9]{2}:[0-9]{2}$"
+        },
+        "value": {},
+        "digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha-256:[0-9a-f]{64}$"
+        },
+        "verifier_result": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "evidence_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "assurance_origin": {
+          "type": "string",
+          "enum": [
+            "verified_measurement",
+            "trusted_operator_report"
+          ]
+        }
+      }
+    }
+  }
+}

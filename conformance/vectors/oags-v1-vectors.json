@@ -1,0 +1,2956 @@
+{
+  "format": "oags-vectors-v1",
+  "oags_version": "1.0.0-draft",
+  "generator": "conformance/tools/generate_vectors.py",
+  "vectors": [
+    {
+      "id": "OAGS-V-001",
+      "name": "keys sort by UTF-16 code units, not by code point",
+      "tc": [
+        "OAGS-TC-001"
+      ],
+      "kind": "jcs",
+      "expect": "pass",
+      "input": {
+        "דּ": 1,
+        "𐀀": 2
+      },
+      "canonical": "{\"𐀀\":2,\"דּ\":1}"
+    },
+    {
+      "id": "OAGS-V-002",
+      "name": "keys sort as text, not as numbers",
+      "tc": [
+        "OAGS-TC-001"
+      ],
+      "kind": "jcs",
+      "expect": "pass",
+      "input": {
+        "b": 1,
+        "10": 2,
+        "2": 3,
+        "a": 4
+      },
+      "canonical": "{\"10\":2,\"2\":3,\"a\":4,\"b\":1}"
+    },
+    {
+      "id": "OAGS-V-003",
+      "name": "strings escape only the required characters",
+      "tc": [
+        "OAGS-TC-002"
+      ],
+      "kind": "jcs",
+      "expect": "pass",
+      "input": {
+        "s": "a\"b\\c\n\u0001/é"
+      },
+      "canonical": "{\"s\":\"a\\\"b\\\\c\\n\\u0001/é\"}"
+    },
+    {
+      "id": "OAGS-V-004",
+      "name": "numbers use the ECMAScript form",
+      "tc": [
+        "OAGS-TC-002"
+      ],
+      "kind": "jcs",
+      "expect": "pass",
+      "input": {
+        "a": 1.5,
+        "b": 1e+21,
+        "c": 1e-06,
+        "d": 1e-07
+      },
+      "canonical": "{\"a\":1.5,\"b\":1e+21,\"c\":0.000001,\"d\":1e-7}"
+    },
+    {
+      "id": "OAGS-V-005",
+      "name": "integer at the exact binary64 bound is accepted",
+      "tc": [
+        "OAGS-TC-002"
+      ],
+      "kind": "jcs",
+      "expect": "pass",
+      "input": {
+        "n": 9007199254740991
+      },
+      "canonical": "{\"n\":9007199254740991}"
+    },
+    {
+      "id": "OAGS-V-006",
+      "name": "integer above the exact binary64 bound is refused",
+      "tc": [
+        "OAGS-TC-003"
+      ],
+      "kind": "jcs",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "input": {
+        "n": 9007199254740992
+      }
+    },
+    {
+      "id": "OAGS-V-007",
+      "name": "duplicate member is refused",
+      "tc": [
+        "OAGS-TC-004"
+      ],
+      "kind": "strict_json",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "text": "{\"a\":1,\"a\":2}"
+    },
+    {
+      "id": "OAGS-V-008",
+      "name": "non-JSON constant is refused",
+      "tc": [
+        "OAGS-TC-004"
+      ],
+      "kind": "strict_json",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "text": "{\"a\":NaN}"
+    },
+    {
+      "id": "OAGS-V-009",
+      "name": "canonical bytes are accepted",
+      "tc": [
+        "OAGS-TC-004"
+      ],
+      "kind": "strict_json",
+      "expect": "pass",
+      "text": "{\"a\":1,\"b\":[true,null]}"
+    },
+    {
+      "id": "OAGS-V-010",
+      "name": "unknown member in an approval binding is refused",
+      "tc": [
+        "OAGS-TC-005"
+      ],
+      "kind": "schema",
+      "expect": "fail",
+      "expect_reason": "UNKNOWN_SECURITY_FIELD",
+      "schema": "approval-binding",
+      "instance": {
+        "version": 1,
+        "domain": "task-runtime.approval-binding",
+        "scope": {
+          "task_id": "task_22222222222222222222222222222222",
+          "org_id": "org_11111111111111111111111111111111",
+          "operation_id": "op_55555555555555555555555555555555",
+          "action_id": "act_44444444444444444444444444444444",
+          "run_epoch": 3
+        },
+        "execution_profile": {
+          "version": "2.4.1",
+          "id": "prof_33333333333333333333333333333333",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "actor": {
+          "audience": "adapter:merge\"queue",
+          "effective_subject": "person|local\noperator"
+        },
+        "context": {
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+          "version": 1
+        },
+        "adapter": {
+          "version": "1.3.0",
+          "id": "merge_change"
+        },
+        "action": {
+          "parameters": {
+            "defaults": {
+              "review_mode": "safe"
+            },
+            "attempts": 2
+          },
+          "normalized_target": "repository/example/change/17",
+          "method": "merge",
+          "schema_version": "1.0"
+        },
+        "grant": {
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666"
+        },
+        "policy": {
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777"
+        },
+        "budget": {
+          "values": [
+            {
+              "amount": 100,
+              "unit": "operations"
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "approval": {
+          "expires_at": "2026-09-16T13:00:00.000+00:00",
+          "approved_at": "2026-09-16T12:00:00.000+00:00",
+          "assertion_ref": "assertion:local|7",
+          "identity_source": "local",
+          "approver_subject": "person:approver",
+          "nonce": "nonce|approval:7",
+          "id": "apr_88888888888888888888888888888888",
+          "required": true
+        },
+        "approver_note": "not part of the binding"
+      }
+    },
+    {
+      "id": "OAGS-V-011",
+      "name": "listed transitions reach success",
+      "tc": [
+        "OAGS-TC-006"
+      ],
+      "kind": "task_sequence",
+      "expect": "pass",
+      "start": "created",
+      "events": [
+        {
+          "type": "validated"
+        },
+        {
+          "type": "start"
+        },
+        {
+          "type": "approval_required"
+        },
+        {
+          "type": "approval_stored"
+        },
+        {
+          "type": "succeeded"
+        }
+      ],
+      "final": "succeeded"
+    },
+    {
+      "id": "OAGS-V-012",
+      "name": "a dependency pause resumes and then fails",
+      "tc": [
+        "OAGS-TC-006"
+      ],
+      "kind": "task_sequence",
+      "expect": "pass",
+      "start": "running",
+      "events": [
+        {
+          "type": "dependency_lost"
+        },
+        {
+          "type": "dependency_restored"
+        },
+        {
+          "type": "failed"
+        }
+      ],
+      "final": "failed"
+    },
+    {
+      "id": "OAGS-V-013",
+      "name": "task authority snapshot matches its schema",
+      "tc": [
+        "OAGS-TC-006"
+      ],
+      "kind": "schema",
+      "expect": "pass",
+      "schema": "task-authority",
+      "instance": {
+        "schema_version": "1",
+        "task_id": "task_22222222222222222222222222222222",
+        "org_id": "org_11111111111111111111111111111111",
+        "state": "running",
+        "run_epoch": 3,
+        "grant": {
+          "grant_id": "grant_66666666666666666666666666666666",
+          "version": 4,
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "expires_at": "2026-09-16T13:00:00.000+00:00"
+        },
+        "budget": {
+          "mode": "hard_cap",
+          "limits": {
+            "operations": 100
+          },
+          "reserved": {
+            "operations": 10
+          },
+          "settled": {
+            "operations": 0
+          }
+        },
+        "attempts": [
+          {
+            "attempt_id": "att_77777777777777777777777777777777",
+            "action_id": "act_44444444444444444444444444444444",
+            "state": "dispatching",
+            "dispatch_marker_seq": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "OAGS-V-014",
+      "name": "success from a ready task is refused",
+      "tc": [
+        "OAGS-TC-007"
+      ],
+      "kind": "task_sequence",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "start": "ready",
+      "events": [
+        {
+          "type": "succeeded"
+        }
+      ],
+      "final": "succeeded"
+    },
+    {
+      "id": "OAGS-V-015",
+      "name": "a cancelled task cannot restart",
+      "tc": [
+        "OAGS-TC-007"
+      ],
+      "kind": "task_sequence",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "start": "running",
+      "events": [
+        {
+          "type": "cancel_requested",
+          "has_ambiguous_action": false
+        },
+        {
+          "type": "start"
+        }
+      ],
+      "final": "running"
+    },
+    {
+      "id": "OAGS-V-016",
+      "name": "unknown task state is refused",
+      "tc": [
+        "OAGS-TC-007"
+      ],
+      "kind": "schema",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "schema": "task-authority",
+      "instance": {
+        "schema_version": "1",
+        "task_id": "task_22222222222222222222222222222222",
+        "org_id": "org_11111111111111111111111111111111",
+        "state": "paused",
+        "run_epoch": 3,
+        "grant": {
+          "grant_id": "grant_66666666666666666666666666666666",
+          "version": 4,
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "expires_at": "2026-09-16T13:00:00.000+00:00"
+        },
+        "budget": {
+          "mode": "hard_cap",
+          "limits": {
+            "operations": 100
+          },
+          "reserved": {
+            "operations": 10
+          },
+          "settled": {
+            "operations": 0
+          }
+        },
+        "attempts": [
+          {
+            "attempt_id": "att_77777777777777777777777777777777",
+            "action_id": "act_44444444444444444444444444444444",
+            "state": "dispatching",
+            "dispatch_marker_seq": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "OAGS-V-017",
+      "name": "an unknown outcome pauses and resumes after reconciliation",
+      "tc": [
+        "OAGS-TC-008"
+      ],
+      "kind": "task_sequence",
+      "expect": "pass",
+      "start": "running",
+      "events": [
+        {
+          "type": "outcome_ambiguous"
+        },
+        {
+          "type": "reconciled",
+          "cancellation_pending": false,
+          "authority_current": true
+        },
+        {
+          "type": "succeeded"
+        }
+      ],
+      "final": "succeeded"
+    },
+    {
+      "id": "OAGS-V-018",
+      "name": "reconciliation with a pending cancel ends the task as cancelled",
+      "tc": [
+        "OAGS-TC-008"
+      ],
+      "kind": "task_sequence",
+      "expect": "pass",
+      "start": "running",
+      "events": [
+        {
+          "type": "outcome_ambiguous"
+        },
+        {
+          "type": "reconciled",
+          "cancellation_pending": true,
+          "authority_current": false
+        }
+      ],
+      "final": "cancelled"
+    },
+    {
+      "id": "OAGS-V-019",
+      "name": "an unknown outcome cannot be reported as success",
+      "tc": [
+        "OAGS-TC-008"
+      ],
+      "kind": "task_sequence",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "start": "running",
+      "events": [
+        {
+          "type": "outcome_ambiguous"
+        },
+        {
+          "type": "succeeded"
+        }
+      ],
+      "final": "succeeded"
+    },
+    {
+      "id": "OAGS-V-020",
+      "name": "an unknown dispatch is settled by reconciliation",
+      "tc": [
+        "OAGS-TC-008"
+      ],
+      "kind": "action_sequence",
+      "expect": "pass",
+      "start": "dispatching",
+      "events": [
+        {
+          "type": "outcome_unknown"
+        },
+        {
+          "type": "reconciled",
+          "outcome": "succeeded"
+        }
+      ],
+      "final": "succeeded"
+    },
+    {
+      "id": "OAGS-V-021",
+      "name": "an unknown dispatch cannot be retried before reconciliation",
+      "tc": [
+        "OAGS-TC-008"
+      ],
+      "kind": "action_sequence",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "start": "dispatching",
+      "events": [
+        {
+          "type": "outcome_unknown"
+        },
+        {
+          "type": "retry"
+        }
+      ],
+      "final": "ready"
+    },
+    {
+      "id": "OAGS-V-022",
+      "name": "dispatch follows intent, marker, and acknowledgement",
+      "tc": [
+        "OAGS-TC-009"
+      ],
+      "kind": "action_sequence",
+      "expect": "pass",
+      "start": "proposed",
+      "events": [
+        {
+          "type": "policy_no_approval"
+        },
+        {
+          "type": "intent_committed"
+        },
+        {
+          "type": "marker_committed"
+        },
+        {
+          "type": "acknowledged"
+        },
+        {
+          "type": "succeeded"
+        }
+      ],
+      "final": "succeeded"
+    },
+    {
+      "id": "OAGS-V-023",
+      "name": "a ready action cannot be marked as dispatching",
+      "tc": [
+        "OAGS-TC-009"
+      ],
+      "kind": "action_sequence",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "start": "ready",
+      "events": [
+        {
+          "type": "marker_committed"
+        }
+      ],
+      "final": "dispatching"
+    },
+    {
+      "id": "OAGS-V-024",
+      "name": "a proposed action cannot skip the intent",
+      "tc": [
+        "OAGS-TC-009"
+      ],
+      "kind": "action_sequence",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "start": "proposed",
+      "events": [
+        {
+          "type": "marker_committed"
+        }
+      ],
+      "final": "dispatching"
+    },
+    {
+      "id": "OAGS-V-025",
+      "name": "one intent and one marker for one attempt",
+      "tc": [
+        "OAGS-TC-010"
+      ],
+      "kind": "dispatch_markers",
+      "expect": "pass",
+      "rows": [
+        {
+          "row": "intent",
+          "attempt_id": "att_A",
+          "seq": 5
+        },
+        {
+          "row": "marker",
+          "attempt_id": "att_A",
+          "seq": 6
+        }
+      ]
+    },
+    {
+      "id": "OAGS-V-026",
+      "name": "a second dispatch marker for one attempt is refused",
+      "tc": [
+        "OAGS-TC-010"
+      ],
+      "kind": "dispatch_markers",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "rows": [
+        {
+          "row": "intent",
+          "attempt_id": "att_A",
+          "seq": 5
+        },
+        {
+          "row": "marker",
+          "attempt_id": "att_A",
+          "seq": 6
+        },
+        {
+          "row": "marker",
+          "attempt_id": "att_A",
+          "seq": 7
+        }
+      ]
+    },
+    {
+      "id": "OAGS-V-027",
+      "name": "a marker without an earlier intent is refused",
+      "tc": [
+        "OAGS-TC-010"
+      ],
+      "kind": "dispatch_markers",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "rows": [
+        {
+          "row": "marker",
+          "attempt_id": "att_B",
+          "seq": 3
+        }
+      ]
+    },
+    {
+      "id": "OAGS-V-028",
+      "name": "a hard cap reservation within the available amount",
+      "tc": [
+        "OAGS-TC-011"
+      ],
+      "kind": "budget_reserve",
+      "expect": "pass",
+      "ledger": {
+        "limits": {
+          "operations": 100
+        },
+        "reserved": {},
+        "settled": {}
+      },
+      "request": {
+        "mode": "hard_cap",
+        "values": {
+          "operations": 40
+        },
+        "enforceable_bound": true,
+        "estimate_opted_in": false
+      },
+      "expect_reserved": {
+        "operations": 40
+      }
+    },
+    {
+      "id": "OAGS-V-029",
+      "name": "an opted-in estimate reservation",
+      "tc": [
+        "OAGS-TC-011"
+      ],
+      "kind": "budget_reserve",
+      "expect": "pass",
+      "ledger": {
+        "limits": {
+          "operations": 100
+        },
+        "reserved": {
+          "operations": 40
+        },
+        "settled": {
+          "operations": 10
+        }
+      },
+      "request": {
+        "mode": "estimate",
+        "values": {
+          "operations": 20
+        },
+        "enforceable_bound": false,
+        "estimate_opted_in": true
+      },
+      "expect_reserved": {
+        "operations": 60
+      }
+    },
+    {
+      "id": "OAGS-V-030",
+      "name": "a reservation above the available amount is refused",
+      "tc": [
+        "OAGS-TC-012"
+      ],
+      "kind": "budget_reserve",
+      "expect": "fail",
+      "expect_reason": "BUDGET_UNAVAILABLE",
+      "ledger": {
+        "limits": {
+          "operations": 100
+        },
+        "reserved": {
+          "operations": 70
+        },
+        "settled": {}
+      },
+      "request": {
+        "mode": "hard_cap",
+        "values": {
+          "operations": 40
+        },
+        "enforceable_bound": true,
+        "estimate_opted_in": false
+      }
+    },
+    {
+      "id": "OAGS-V-031",
+      "name": "a unit without a limit is refused",
+      "tc": [
+        "OAGS-TC-012"
+      ],
+      "kind": "budget_reserve",
+      "expect": "fail",
+      "expect_reason": "PRICE_UNKNOWN",
+      "ledger": {
+        "limits": {
+          "operations": 100
+        },
+        "reserved": {},
+        "settled": {}
+      },
+      "request": {
+        "mode": "hard_cap",
+        "values": {
+          "tokens": 1
+        },
+        "enforceable_bound": true,
+        "estimate_opted_in": false
+      }
+    },
+    {
+      "id": "OAGS-V-032",
+      "name": "a hard cap the provider cannot enforce is refused",
+      "tc": [
+        "OAGS-TC-013"
+      ],
+      "kind": "budget_reserve",
+      "expect": "fail",
+      "expect_reason": "USAGE_BOUND_UNENFORCEABLE",
+      "ledger": {
+        "limits": {
+          "operations": 100
+        },
+        "reserved": {},
+        "settled": {}
+      },
+      "request": {
+        "mode": "hard_cap",
+        "values": {
+          "operations": 1
+        },
+        "enforceable_bound": false,
+        "estimate_opted_in": false
+      }
+    },
+    {
+      "id": "OAGS-V-033",
+      "name": "an estimate that is not opted in is refused",
+      "tc": [
+        "OAGS-TC-013"
+      ],
+      "kind": "budget_reserve",
+      "expect": "fail",
+      "expect_reason": "BUDGET_UNAVAILABLE",
+      "ledger": {
+        "limits": {
+          "operations": 100
+        },
+        "reserved": {},
+        "settled": {}
+      },
+      "request": {
+        "mode": "estimate",
+        "values": {
+          "operations": 1
+        },
+        "enforceable_bound": false,
+        "estimate_opted_in": false
+      }
+    },
+    {
+      "id": "OAGS-V-034",
+      "name": "a fresh passing observation admits the instance",
+      "tc": [
+        "OAGS-TC-014"
+      ],
+      "kind": "admission",
+      "expect": "pass",
+      "evidence": {
+        "observations": [
+          {
+            "evidence_type": "runtime-identity",
+            "source": "verifier-1",
+            "subject": "host:example-1",
+            "observed_at": "2026-09-16T12:00:00.000+00:00",
+            "valid_from": "2026-09-16T11:55:00.000+00:00",
+            "valid_until": "2026-09-16T12:10:00.000+00:00",
+            "value": null,
+            "digest": null,
+            "verifier_result": "pass",
+            "evidence_ref": "evidence:runtime-1",
+            "assurance_origin": "verified_measurement"
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "evidence_type": "runtime-identity",
+          "max_age_seconds": 300,
+          "allowed_origins": [
+            "verified_measurement"
+          ]
+        }
+      ],
+      "at": "2026-09-16T12:02:00.000+00:00"
+    },
+    {
+      "id": "OAGS-V-035",
+      "name": "a stale observation is refused",
+      "tc": [
+        "OAGS-TC-014"
+      ],
+      "kind": "admission",
+      "expect": "fail",
+      "expect_reason": "PROFILE_EVIDENCE_STALE",
+      "evidence": {
+        "observations": [
+          {
+            "evidence_type": "runtime-identity",
+            "source": "verifier-1",
+            "subject": "host:example-1",
+            "observed_at": "2026-09-16T12:00:00.000+00:00",
+            "valid_from": "2026-09-16T11:55:00.000+00:00",
+            "valid_until": "2026-09-16T12:10:00.000+00:00",
+            "value": null,
+            "digest": null,
+            "verifier_result": "pass",
+            "evidence_ref": "evidence:runtime-1",
+            "assurance_origin": "verified_measurement"
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "evidence_type": "runtime-identity",
+          "max_age_seconds": 300,
+          "allowed_origins": [
+            "verified_measurement"
+          ]
+        }
+      ],
+      "at": "2026-09-16T12:09:00.000+00:00"
+    },
+    {
+      "id": "OAGS-V-036",
+      "name": "a missing requirement is refused",
+      "tc": [
+        "OAGS-TC-014"
+      ],
+      "kind": "admission",
+      "expect": "fail",
+      "expect_reason": "PROFILE_INCOMPATIBLE",
+      "evidence": {
+        "observations": [
+          {
+            "evidence_type": "runtime-identity",
+            "source": "verifier-1",
+            "subject": "host:example-1",
+            "observed_at": "2026-09-16T12:00:00.000+00:00",
+            "valid_from": "2026-09-16T11:55:00.000+00:00",
+            "valid_until": "2026-09-16T12:10:00.000+00:00",
+            "value": null,
+            "digest": null,
+            "verifier_result": "pass",
+            "evidence_ref": "evidence:runtime-1",
+            "assurance_origin": "verified_measurement"
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "evidence_type": "host-attestation",
+          "max_age_seconds": 300,
+          "allowed_origins": [
+            "verified_measurement"
+          ]
+        }
+      ],
+      "at": "2026-09-16T12:02:00.000+00:00"
+    },
+    {
+      "id": "OAGS-V-037",
+      "name": "an origin the requirement does not allow is refused",
+      "tc": [
+        "OAGS-TC-014"
+      ],
+      "kind": "admission",
+      "expect": "fail",
+      "expect_reason": "PROFILE_INCOMPATIBLE",
+      "evidence": {
+        "observations": [
+          {
+            "evidence_type": "runtime-identity",
+            "source": "verifier-1",
+            "subject": "host:example-1",
+            "observed_at": "2026-09-16T12:00:00.000+00:00",
+            "valid_from": "2026-09-16T11:55:00.000+00:00",
+            "valid_until": "2026-09-16T12:10:00.000+00:00",
+            "value": null,
+            "digest": null,
+            "verifier_result": "pass",
+            "evidence_ref": "evidence:runtime-1",
+            "assurance_origin": "verified_measurement"
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "evidence_type": "runtime-identity",
+          "max_age_seconds": 300,
+          "allowed_origins": [
+            "trusted_operator_report"
+          ]
+        }
+      ],
+      "at": "2026-09-16T12:02:00.000+00:00"
+    },
+    {
+      "id": "OAGS-V-038",
+      "name": "admission evidence matches its schema",
+      "tc": [
+        "OAGS-TC-014"
+      ],
+      "kind": "schema",
+      "expect": "pass",
+      "schema": "substrate-admission",
+      "instance": {
+        "schema_version": "1",
+        "admission_id": "adm_55555555555555555555555555555555",
+        "org_id": "org_11111111111111111111111111111111",
+        "task_id": "task_22222222222222222222222222222222",
+        "run_epoch": 3,
+        "execution_profile_ref": {
+          "id": "prof_33333333333333333333333333333333",
+          "version": "2.4.1",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "task_requirements_digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+        "host_subject": "host:example-1",
+        "workspace_subject": "workspace:example-1",
+        "boot_generation": 1,
+        "configuration_generation": 1,
+        "lifecycle_generation": 1,
+        "lifecycle_status_ref": "lifecycle:status-1",
+        "trusted_time_ref": "time:source-1",
+        "runtime_identity": {
+          "id": "runtime-x",
+          "version": "1.0.0",
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "model_identity": null,
+        "adapter_identities": [
+          {
+            "id": "adapter-merge",
+            "version": "1.3.0",
+            "digest": "sha-256:6666666666666666666666666666666666666666666666666666666666666666"
+          }
+        ],
+        "observations": [
+          {
+            "evidence_type": "runtime-identity",
+            "source": "verifier-1",
+            "subject": "host:example-1",
+            "observed_at": "2026-09-16T12:00:00.000+00:00",
+            "valid_from": "2026-09-16T11:55:00.000+00:00",
+            "valid_until": "2026-09-16T12:10:00.000+00:00",
+            "value": null,
+            "digest": null,
+            "verifier_result": "pass",
+            "evidence_ref": "evidence:runtime-1",
+            "assurance_origin": "verified_measurement"
+          }
+        ],
+        "admitted_at": "2026-09-16T12:00:00.000+00:00",
+        "valid_until": "2026-09-16T12:10:00.000+00:00",
+        "admission_result": "admitted",
+        "reason_code": "ADMITTED"
+      }
+    },
+    {
+      "id": "OAGS-V-039",
+      "name": "an admission result outside the enumeration is refused",
+      "tc": [
+        "OAGS-TC-014"
+      ],
+      "kind": "schema",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "schema": "substrate-admission",
+      "instance": {
+        "schema_version": "1",
+        "admission_id": "adm_55555555555555555555555555555555",
+        "org_id": "org_11111111111111111111111111111111",
+        "task_id": "task_22222222222222222222222222222222",
+        "run_epoch": 3,
+        "execution_profile_ref": {
+          "id": "prof_33333333333333333333333333333333",
+          "version": "2.4.1",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "task_requirements_digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+        "host_subject": "host:example-1",
+        "workspace_subject": "workspace:example-1",
+        "boot_generation": 1,
+        "configuration_generation": 1,
+        "lifecycle_generation": 1,
+        "lifecycle_status_ref": "lifecycle:status-1",
+        "trusted_time_ref": "time:source-1",
+        "runtime_identity": {
+          "id": "runtime-x",
+          "version": "1.0.0",
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "model_identity": null,
+        "adapter_identities": [
+          {
+            "id": "adapter-merge",
+            "version": "1.3.0",
+            "digest": "sha-256:6666666666666666666666666666666666666666666666666666666666666666"
+          }
+        ],
+        "observations": [
+          {
+            "evidence_type": "runtime-identity",
+            "source": "verifier-1",
+            "subject": "host:example-1",
+            "observed_at": "2026-09-16T12:00:00.000+00:00",
+            "valid_from": "2026-09-16T11:55:00.000+00:00",
+            "valid_until": "2026-09-16T12:10:00.000+00:00",
+            "value": null,
+            "digest": null,
+            "verifier_result": "pass",
+            "evidence_ref": "evidence:runtime-1",
+            "assurance_origin": "verified_measurement"
+          }
+        ],
+        "admitted_at": "2026-09-16T12:00:00.000+00:00",
+        "valid_until": "2026-09-16T12:10:00.000+00:00",
+        "admission_result": "maybe",
+        "reason_code": "ADMITTED"
+      }
+    },
+    {
+      "id": "OAGS-V-040",
+      "name": "a workspace spec names a broker route and no credential",
+      "tc": [
+        "OAGS-TC-015"
+      ],
+      "kind": "workspace_spec",
+      "expect": "pass",
+      "spec": {
+        "workspace_id": "ws_1",
+        "image": "sandbox-image-1",
+        "broker_route": "broker://push_branch",
+        "allowed_paths": [
+          "/work"
+        ]
+      }
+    },
+    {
+      "id": "OAGS-V-041",
+      "name": "a workspace spec that carries an API key is refused",
+      "tc": [
+        "OAGS-TC-015"
+      ],
+      "kind": "workspace_spec",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "spec": {
+        "workspace_id": "ws_1",
+        "env": {
+          "API_KEY": "not-a-real-value"
+        }
+      }
+    },
+    {
+      "id": "OAGS-V-042",
+      "name": "a workspace spec that carries a token is refused",
+      "tc": [
+        "OAGS-TC-015"
+      ],
+      "kind": "workspace_spec",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "spec": {
+        "workspace_id": "ws_1",
+        "access_token_ref": "vault:item-1"
+      }
+    },
+    {
+      "id": "OAGS-V-043",
+      "name": "golden binding digest: required",
+      "tc": [
+        "OAGS-TC-016"
+      ],
+      "kind": "approval_binding",
+      "expect": "pass",
+      "binding": {
+        "version": 1,
+        "domain": "task-runtime.approval-binding",
+        "scope": {
+          "task_id": "task_22222222222222222222222222222222",
+          "org_id": "org_11111111111111111111111111111111",
+          "operation_id": "op_55555555555555555555555555555555",
+          "action_id": "act_44444444444444444444444444444444",
+          "run_epoch": 3
+        },
+        "execution_profile": {
+          "version": "2.4.1",
+          "id": "prof_33333333333333333333333333333333",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "actor": {
+          "audience": "adapter:merge\"queue",
+          "effective_subject": "person|local\noperator"
+        },
+        "context": {
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+          "version": 1
+        },
+        "adapter": {
+          "version": "1.3.0",
+          "id": "merge_change"
+        },
+        "action": {
+          "parameters": {
+            "defaults": {
+              "review_mode": "safe"
+            },
+            "attempts": 2
+          },
+          "normalized_target": "repository/example/change/17",
+          "method": "merge",
+          "schema_version": "1.0"
+        },
+        "grant": {
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666"
+        },
+        "policy": {
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777"
+        },
+        "budget": {
+          "values": [
+            {
+              "amount": 100,
+              "unit": "operations"
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "approval": {
+          "expires_at": "2026-09-16T13:00:00.000+00:00",
+          "approved_at": "2026-09-16T12:00:00.000+00:00",
+          "assertion_ref": "assertion:local|7",
+          "identity_source": "local",
+          "approver_subject": "person:approver",
+          "nonce": "nonce|approval:7",
+          "id": "apr_88888888888888888888888888888888",
+          "required": true
+        }
+      },
+      "binding_digest": "sha-256:2812d78f8c8032c8b623107a4e1ac6bc45f4e52f0b8f3755bb4ebbf5c0683493"
+    },
+    {
+      "id": "OAGS-V-044",
+      "name": "golden binding digest: not_required",
+      "tc": [
+        "OAGS-TC-016"
+      ],
+      "kind": "approval_binding",
+      "expect": "pass",
+      "binding": {
+        "approval": {
+          "policy_rule_ref": "pol_77777777777777777777777777777777@8#trusted-merge",
+          "required": false
+        },
+        "budget": {
+          "values": [
+            {
+              "unit": "operations",
+              "amount": 100
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "policy": {
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777",
+          "version": 8
+        },
+        "grant": {
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666",
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "action": {
+          "method": "merge",
+          "parameters": {
+            "attempts": 2,
+            "defaults": {
+              "review_mode": "safe"
+            }
+          },
+          "schema_version": "1.0",
+          "normalized_target": "repository/example/change/18"
+        },
+        "adapter": {
+          "id": "merge_change",
+          "version": "1.3.0"
+        },
+        "context": {
+          "version": 1,
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "actor": {
+          "effective_subject": "person|local\noperator",
+          "audience": "adapter:merge\"queue"
+        },
+        "execution_profile": {
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "prof_33333333333333333333333333333333",
+          "version": "2.4.1"
+        },
+        "scope": {
+          "action_id": "act_44444444444444444444444444444444",
+          "operation_id": "op_55555555555555555555555555555555",
+          "org_id": "org_11111111111111111111111111111111",
+          "run_epoch": 3,
+          "task_id": "task_22222222222222222222222222222222"
+        },
+        "domain": "task-runtime.approval-binding",
+        "version": 1
+      },
+      "binding_digest": "sha-256:c07706e9bc32563cc5af47d1d3abc1e3b5824611872823cbf99f63307e66633c"
+    },
+    {
+      "id": "OAGS-V-045",
+      "name": "golden binding digest: unicode_target",
+      "tc": [
+        "OAGS-TC-016"
+      ],
+      "kind": "approval_binding",
+      "expect": "pass",
+      "binding": {
+        "domain": "task-runtime.approval-binding",
+        "version": 1,
+        "scope": {
+          "org_id": "org_11111111111111111111111111111111",
+          "task_id": "task_22222222222222222222222222222222",
+          "run_epoch": 3,
+          "action_id": "act_44444444444444444444444444444444",
+          "operation_id": "op_55555555555555555555555555555555"
+        },
+        "execution_profile": {
+          "id": "prof_33333333333333333333333333333333",
+          "version": "2.4.1",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "actor": {
+          "effective_subject": "person:unicode",
+          "audience": "adapter"
+        },
+        "context": {
+          "version": 1,
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "adapter": {
+          "id": "merge_change",
+          "version": "1.3.0"
+        },
+        "action": {
+          "schema_version": "1.0",
+          "method": "merge",
+          "normalized_target": "repository/€/😂/דּ",
+          "parameters": {
+            "€": "euro",
+            "😂": "smile",
+            "דּ": "letter"
+          }
+        },
+        "grant": {
+          "id": "grant_66666666666666666666666666666666",
+          "version": 4,
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "policy": {
+          "id": "pol_77777777777777777777777777777777",
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "budget": {
+          "mode": "estimate",
+          "values": [
+            {
+              "unit": "operations",
+              "amount": 1
+            }
+          ]
+        },
+        "approval": {
+          "required": false,
+          "policy_rule_ref": "pol_77777777777777777777777777777777@8#unicode"
+        }
+      },
+      "binding_digest": "sha-256:c62bf61659ffecaa3e3eaa8bb2b79c885ad671bfe82fb15bf8426965324d5e73"
+    },
+    {
+      "id": "OAGS-V-046",
+      "name": "golden binding digest: max_budget",
+      "tc": [
+        "OAGS-TC-016"
+      ],
+      "kind": "approval_binding",
+      "expect": "pass",
+      "binding": {
+        "domain": "task-runtime.approval-binding",
+        "version": 1,
+        "scope": {
+          "org_id": "org_11111111111111111111111111111111",
+          "task_id": "task_22222222222222222222222222222222",
+          "run_epoch": 3,
+          "action_id": "act_44444444444444444444444444444444",
+          "operation_id": "op_55555555555555555555555555555555"
+        },
+        "execution_profile": {
+          "id": "prof_33333333333333333333333333333333",
+          "version": "2.4.1",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "actor": {
+          "effective_subject": "person:max",
+          "audience": "adapter"
+        },
+        "context": {
+          "version": 1,
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "adapter": {
+          "id": "merge_change",
+          "version": "1.3.0"
+        },
+        "action": {
+          "schema_version": "1.0",
+          "method": "merge",
+          "normalized_target": "repository/max",
+          "parameters": {}
+        },
+        "grant": {
+          "id": "grant_66666666666666666666666666666666",
+          "version": 4,
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "policy": {
+          "id": "pol_77777777777777777777777777777777",
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "budget": {
+          "mode": "hard_cap",
+          "values": [
+            {
+              "unit": "tokens",
+              "amount": 9007199254740991
+            }
+          ]
+        },
+        "approval": {
+          "required": false,
+          "policy_rule_ref": "pol_77777777777777777777777777777777@8#maximum"
+        }
+      },
+      "binding_digest": "sha-256:c6963cab4fd9b1c8fb74c864d90fb25e03a9395d6a02a2a6c47e2e033761d3c9"
+    },
+    {
+      "id": "OAGS-V-047",
+      "name": "golden binding digest: nested_parameters",
+      "tc": [
+        "OAGS-TC-016"
+      ],
+      "kind": "approval_binding",
+      "expect": "pass",
+      "binding": {
+        "domain": "task-runtime.approval-binding",
+        "version": 1,
+        "scope": {
+          "org_id": "org_11111111111111111111111111111111",
+          "task_id": "task_22222222222222222222222222222222",
+          "run_epoch": 3,
+          "action_id": "act_44444444444444444444444444444444",
+          "operation_id": "op_55555555555555555555555555555555"
+        },
+        "execution_profile": {
+          "id": "prof_33333333333333333333333333333333",
+          "version": "2.4.1",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "actor": {
+          "effective_subject": "person:nested",
+          "audience": "adapter"
+        },
+        "context": {
+          "version": 1,
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "adapter": {
+          "id": "merge_change",
+          "version": "1.3.0"
+        },
+        "action": {
+          "schema_version": "1.0",
+          "method": "merge",
+          "normalized_target": "repository/nested",
+          "parameters": {
+            "identifiers": {
+              "quote": "id\"part",
+              "newline": "id\npart",
+              "colon": "id:part",
+              "pipe": "id|part"
+            },
+            "options": [
+              {
+                "enabled": true,
+                "label": null
+              },
+              {
+                "enabled": false,
+                "label": "second"
+              }
+            ]
+          }
+        },
+        "grant": {
+          "id": "grant_66666666666666666666666666666666",
+          "version": 4,
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "policy": {
+          "id": "pol_77777777777777777777777777777777",
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "budget": {
+          "mode": "estimate",
+          "values": [
+            {
+              "unit": "operations",
+              "amount": 2
+            }
+          ]
+        },
+        "approval": {
+          "required": false,
+          "policy_rule_ref": "pol_77777777777777777777777777777777@8#nested"
+        }
+      },
+      "binding_digest": "sha-256:e3ffcf8c552636e9aaa93859f79294ad91c4cb3f791baf0695d1d8c8b1968e48"
+    },
+    {
+      "id": "OAGS-V-048",
+      "name": "a changed target does not match the approved digest",
+      "tc": [
+        "OAGS-TC-017"
+      ],
+      "kind": "approval_binding",
+      "expect": "fail",
+      "expect_reason": "APPROVAL_DIGEST_MISMATCH",
+      "binding": {
+        "version": 1,
+        "domain": "task-runtime.approval-binding",
+        "scope": {
+          "task_id": "task_22222222222222222222222222222222",
+          "org_id": "org_11111111111111111111111111111111",
+          "operation_id": "op_55555555555555555555555555555555",
+          "action_id": "act_44444444444444444444444444444444",
+          "run_epoch": 3
+        },
+        "execution_profile": {
+          "version": "2.4.1",
+          "id": "prof_33333333333333333333333333333333",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "actor": {
+          "audience": "adapter:merge\"queue",
+          "effective_subject": "person|local\noperator"
+        },
+        "context": {
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+          "version": 1
+        },
+        "adapter": {
+          "version": "1.3.0",
+          "id": "merge_change"
+        },
+        "action": {
+          "parameters": {
+            "defaults": {
+              "review_mode": "safe"
+            },
+            "attempts": 2
+          },
+          "normalized_target": "repository/example/change/99",
+          "method": "merge",
+          "schema_version": "1.0"
+        },
+        "grant": {
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666"
+        },
+        "policy": {
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777"
+        },
+        "budget": {
+          "values": [
+            {
+              "amount": 100,
+              "unit": "operations"
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "approval": {
+          "expires_at": "2026-09-16T13:00:00.000+00:00",
+          "approved_at": "2026-09-16T12:00:00.000+00:00",
+          "assertion_ref": "assertion:local|7",
+          "identity_source": "local",
+          "approver_subject": "person:approver",
+          "nonce": "nonce|approval:7",
+          "id": "apr_88888888888888888888888888888888",
+          "required": true
+        }
+      },
+      "binding_digest": "sha-256:2812d78f8c8032c8b623107a4e1ac6bc45f4e52f0b8f3755bb4ebbf5c0683493"
+    },
+    {
+      "id": "OAGS-V-049",
+      "name": "a changed budget does not match the approved digest",
+      "tc": [
+        "OAGS-TC-017"
+      ],
+      "kind": "approval_binding",
+      "expect": "fail",
+      "expect_reason": "APPROVAL_DIGEST_MISMATCH",
+      "binding": {
+        "version": 1,
+        "domain": "task-runtime.approval-binding",
+        "scope": {
+          "task_id": "task_22222222222222222222222222222222",
+          "org_id": "org_11111111111111111111111111111111",
+          "operation_id": "op_55555555555555555555555555555555",
+          "action_id": "act_44444444444444444444444444444444",
+          "run_epoch": 3
+        },
+        "execution_profile": {
+          "version": "2.4.1",
+          "id": "prof_33333333333333333333333333333333",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "actor": {
+          "audience": "adapter:merge\"queue",
+          "effective_subject": "person|local\noperator"
+        },
+        "context": {
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+          "version": 1
+        },
+        "adapter": {
+          "version": "1.3.0",
+          "id": "merge_change"
+        },
+        "action": {
+          "parameters": {
+            "defaults": {
+              "review_mode": "safe"
+            },
+            "attempts": 2
+          },
+          "normalized_target": "repository/example/change/17",
+          "method": "merge",
+          "schema_version": "1.0"
+        },
+        "grant": {
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666"
+        },
+        "policy": {
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777"
+        },
+        "budget": {
+          "values": [
+            {
+              "amount": 101,
+              "unit": "operations"
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "approval": {
+          "expires_at": "2026-09-16T13:00:00.000+00:00",
+          "approved_at": "2026-09-16T12:00:00.000+00:00",
+          "assertion_ref": "assertion:local|7",
+          "identity_source": "local",
+          "approver_subject": "person:approver",
+          "nonce": "nonce|approval:7",
+          "id": "apr_88888888888888888888888888888888",
+          "required": true
+        }
+      },
+      "binding_digest": "sha-256:2812d78f8c8032c8b623107a4e1ac6bc45f4e52f0b8f3755bb4ebbf5c0683493"
+    },
+    {
+      "id": "OAGS-V-050",
+      "name": "a rule of another policy is refused",
+      "tc": [
+        "OAGS-TC-018"
+      ],
+      "kind": "approval_binding",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "binding": {
+        "approval": {
+          "policy_rule_ref": "pol_88888888888888888888888888888888@8#trusted-merge",
+          "required": false
+        },
+        "budget": {
+          "values": [
+            {
+              "unit": "operations",
+              "amount": 100
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "policy": {
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777",
+          "version": 8
+        },
+        "grant": {
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666",
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "action": {
+          "method": "merge",
+          "parameters": {
+            "attempts": 2,
+            "defaults": {
+              "review_mode": "safe"
+            }
+          },
+          "schema_version": "1.0",
+          "normalized_target": "repository/example/change/18"
+        },
+        "adapter": {
+          "id": "merge_change",
+          "version": "1.3.0"
+        },
+        "context": {
+          "version": 1,
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "actor": {
+          "effective_subject": "person|local\noperator",
+          "audience": "adapter:merge\"queue"
+        },
+        "execution_profile": {
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "prof_33333333333333333333333333333333",
+          "version": "2.4.1"
+        },
+        "scope": {
+          "action_id": "act_44444444444444444444444444444444",
+          "operation_id": "op_55555555555555555555555555555555",
+          "org_id": "org_11111111111111111111111111111111",
+          "run_epoch": 3,
+          "task_id": "task_22222222222222222222222222222222"
+        },
+        "domain": "task-runtime.approval-binding",
+        "version": 1
+      },
+      "binding_digest": "sha-256:c07706e9bc32563cc5af47d1d3abc1e3b5824611872823cbf99f63307e66633c"
+    },
+    {
+      "id": "OAGS-V-051",
+      "name": "a rule with no name is refused",
+      "tc": [
+        "OAGS-TC-018"
+      ],
+      "kind": "approval_binding",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "binding": {
+        "approval": {
+          "policy_rule_ref": "pol_77777777777777777777777777777777@8#",
+          "required": false
+        },
+        "budget": {
+          "values": [
+            {
+              "unit": "operations",
+              "amount": 100
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "policy": {
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777",
+          "version": 8
+        },
+        "grant": {
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666",
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "action": {
+          "method": "merge",
+          "parameters": {
+            "attempts": 2,
+            "defaults": {
+              "review_mode": "safe"
+            }
+          },
+          "schema_version": "1.0",
+          "normalized_target": "repository/example/change/18"
+        },
+        "adapter": {
+          "id": "merge_change",
+          "version": "1.3.0"
+        },
+        "context": {
+          "version": 1,
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "actor": {
+          "effective_subject": "person|local\noperator",
+          "audience": "adapter:merge\"queue"
+        },
+        "execution_profile": {
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "prof_33333333333333333333333333333333",
+          "version": "2.4.1"
+        },
+        "scope": {
+          "action_id": "act_44444444444444444444444444444444",
+          "operation_id": "op_55555555555555555555555555555555",
+          "org_id": "org_11111111111111111111111111111111",
+          "run_epoch": 3,
+          "task_id": "task_22222222222222222222222222222222"
+        },
+        "domain": "task-runtime.approval-binding",
+        "version": 1
+      },
+      "binding_digest": "sha-256:c07706e9bc32563cc5af47d1d3abc1e3b5824611872823cbf99f63307e66633c"
+    },
+    {
+      "id": "OAGS-V-052",
+      "name": "an approval inside its window and with the bound digest",
+      "tc": [
+        "OAGS-TC-019"
+      ],
+      "kind": "approval_use",
+      "expect": "pass",
+      "binding": {
+        "version": 1,
+        "domain": "task-runtime.approval-binding",
+        "scope": {
+          "task_id": "task_22222222222222222222222222222222",
+          "org_id": "org_11111111111111111111111111111111",
+          "operation_id": "op_55555555555555555555555555555555",
+          "action_id": "act_44444444444444444444444444444444",
+          "run_epoch": 3
+        },
+        "execution_profile": {
+          "version": "2.4.1",
+          "id": "prof_33333333333333333333333333333333",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "actor": {
+          "audience": "adapter:merge\"queue",
+          "effective_subject": "person|local\noperator"
+        },
+        "context": {
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+          "version": 1
+        },
+        "adapter": {
+          "version": "1.3.0",
+          "id": "merge_change"
+        },
+        "action": {
+          "parameters": {
+            "defaults": {
+              "review_mode": "safe"
+            },
+            "attempts": 2
+          },
+          "normalized_target": "repository/example/change/17",
+          "method": "merge",
+          "schema_version": "1.0"
+        },
+        "grant": {
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666"
+        },
+        "policy": {
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777"
+        },
+        "budget": {
+          "values": [
+            {
+              "amount": 100,
+              "unit": "operations"
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "approval": {
+          "expires_at": "2026-09-16T13:00:00.000+00:00",
+          "approved_at": "2026-09-16T12:00:00.000+00:00",
+          "assertion_ref": "assertion:local|7",
+          "identity_source": "local",
+          "approver_subject": "person:approver",
+          "nonce": "nonce|approval:7",
+          "id": "apr_88888888888888888888888888888888",
+          "required": true
+        }
+      },
+      "use": {
+        "now": "2026-09-16T12:30:00.000+00:00",
+        "presented_digest": "sha-256:2812d78f8c8032c8b623107a4e1ac6bc45f4e52f0b8f3755bb4ebbf5c0683493",
+        "consumed_nonces": []
+      }
+    },
+    {
+      "id": "OAGS-V-053",
+      "name": "an approval at its expiry is refused",
+      "tc": [
+        "OAGS-TC-019"
+      ],
+      "kind": "approval_use",
+      "expect": "fail",
+      "expect_reason": "APPROVAL_EXPIRED",
+      "binding": {
+        "version": 1,
+        "domain": "task-runtime.approval-binding",
+        "scope": {
+          "task_id": "task_22222222222222222222222222222222",
+          "org_id": "org_11111111111111111111111111111111",
+          "operation_id": "op_55555555555555555555555555555555",
+          "action_id": "act_44444444444444444444444444444444",
+          "run_epoch": 3
+        },
+        "execution_profile": {
+          "version": "2.4.1",
+          "id": "prof_33333333333333333333333333333333",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "actor": {
+          "audience": "adapter:merge\"queue",
+          "effective_subject": "person|local\noperator"
+        },
+        "context": {
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+          "version": 1
+        },
+        "adapter": {
+          "version": "1.3.0",
+          "id": "merge_change"
+        },
+        "action": {
+          "parameters": {
+            "defaults": {
+              "review_mode": "safe"
+            },
+            "attempts": 2
+          },
+          "normalized_target": "repository/example/change/17",
+          "method": "merge",
+          "schema_version": "1.0"
+        },
+        "grant": {
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666"
+        },
+        "policy": {
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777"
+        },
+        "budget": {
+          "values": [
+            {
+              "amount": 100,
+              "unit": "operations"
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "approval": {
+          "expires_at": "2026-09-16T13:00:00.000+00:00",
+          "approved_at": "2026-09-16T12:00:00.000+00:00",
+          "assertion_ref": "assertion:local|7",
+          "identity_source": "local",
+          "approver_subject": "person:approver",
+          "nonce": "nonce|approval:7",
+          "id": "apr_88888888888888888888888888888888",
+          "required": true
+        }
+      },
+      "use": {
+        "now": "2026-09-16T13:00:00.000+00:00",
+        "presented_digest": "sha-256:2812d78f8c8032c8b623107a4e1ac6bc45f4e52f0b8f3755bb4ebbf5c0683493",
+        "consumed_nonces": []
+      }
+    },
+    {
+      "id": "OAGS-V-054",
+      "name": "an approval presented with another digest is refused",
+      "tc": [
+        "OAGS-TC-019"
+      ],
+      "kind": "approval_use",
+      "expect": "fail",
+      "expect_reason": "APPROVAL_DIGEST_MISMATCH",
+      "binding": {
+        "version": 1,
+        "domain": "task-runtime.approval-binding",
+        "scope": {
+          "task_id": "task_22222222222222222222222222222222",
+          "org_id": "org_11111111111111111111111111111111",
+          "operation_id": "op_55555555555555555555555555555555",
+          "action_id": "act_44444444444444444444444444444444",
+          "run_epoch": 3
+        },
+        "execution_profile": {
+          "version": "2.4.1",
+          "id": "prof_33333333333333333333333333333333",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "actor": {
+          "audience": "adapter:merge\"queue",
+          "effective_subject": "person|local\noperator"
+        },
+        "context": {
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+          "version": 1
+        },
+        "adapter": {
+          "version": "1.3.0",
+          "id": "merge_change"
+        },
+        "action": {
+          "parameters": {
+            "defaults": {
+              "review_mode": "safe"
+            },
+            "attempts": 2
+          },
+          "normalized_target": "repository/example/change/17",
+          "method": "merge",
+          "schema_version": "1.0"
+        },
+        "grant": {
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666"
+        },
+        "policy": {
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777"
+        },
+        "budget": {
+          "values": [
+            {
+              "amount": 100,
+              "unit": "operations"
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "approval": {
+          "expires_at": "2026-09-16T13:00:00.000+00:00",
+          "approved_at": "2026-09-16T12:00:00.000+00:00",
+          "assertion_ref": "assertion:local|7",
+          "identity_source": "local",
+          "approver_subject": "person:approver",
+          "nonce": "nonce|approval:7",
+          "id": "apr_88888888888888888888888888888888",
+          "required": true
+        }
+      },
+      "use": {
+        "now": "2026-09-16T12:30:00.000+00:00",
+        "presented_digest": "sha-256:0000000000000000000000000000000000000000000000000000000000000000",
+        "consumed_nonces": []
+      }
+    },
+    {
+      "id": "OAGS-V-055",
+      "name": "a nonce that was already used is refused",
+      "tc": [
+        "OAGS-TC-020"
+      ],
+      "kind": "approval_use",
+      "expect": "fail",
+      "expect_reason": "APPROVAL_CONSUMED",
+      "binding": {
+        "version": 1,
+        "domain": "task-runtime.approval-binding",
+        "scope": {
+          "task_id": "task_22222222222222222222222222222222",
+          "org_id": "org_11111111111111111111111111111111",
+          "operation_id": "op_55555555555555555555555555555555",
+          "action_id": "act_44444444444444444444444444444444",
+          "run_epoch": 3
+        },
+        "execution_profile": {
+          "version": "2.4.1",
+          "id": "prof_33333333333333333333333333333333",
+          "execution_profile_acceptance_ref": "acc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@7#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "digest": "sha-256:1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "actor": {
+          "audience": "adapter:merge\"queue",
+          "effective_subject": "person|local\noperator"
+        },
+        "context": {
+          "digest": "sha-256:2222222222222222222222222222222222222222222222222222222222222222",
+          "version": 1
+        },
+        "adapter": {
+          "version": "1.3.0",
+          "id": "merge_change"
+        },
+        "action": {
+          "parameters": {
+            "defaults": {
+              "review_mode": "safe"
+            },
+            "attempts": 2
+          },
+          "normalized_target": "repository/example/change/17",
+          "method": "merge",
+          "schema_version": "1.0"
+        },
+        "grant": {
+          "digest": "sha-256:3333333333333333333333333333333333333333333333333333333333333333",
+          "version": 4,
+          "id": "grant_66666666666666666666666666666666"
+        },
+        "policy": {
+          "version": 8,
+          "digest": "sha-256:4444444444444444444444444444444444444444444444444444444444444444",
+          "id": "pol_77777777777777777777777777777777"
+        },
+        "budget": {
+          "values": [
+            {
+              "amount": 100,
+              "unit": "operations"
+            }
+          ],
+          "mode": "hard_cap"
+        },
+        "approval": {
+          "expires_at": "2026-09-16T13:00:00.000+00:00",
+          "approved_at": "2026-09-16T12:00:00.000+00:00",
+          "assertion_ref": "assertion:local|7",
+          "identity_source": "local",
+          "approver_subject": "person:approver",
+          "nonce": "nonce|approval:7",
+          "id": "apr_88888888888888888888888888888888",
+          "required": true
+        }
+      },
+      "use": {
+        "now": "2026-09-16T12:30:00.000+00:00",
+        "presented_digest": "sha-256:2812d78f8c8032c8b623107a4e1ac6bc45f4e52f0b8f3755bb4ebbf5c0683493",
+        "consumed_nonces": [
+          "nonce|approval:7"
+        ]
+      }
+    },
+    {
+      "id": "OAGS-V-056",
+      "name": "control and format characters are escaped in the shown text",
+      "tc": [
+        "OAGS-TC-021"
+      ],
+      "kind": "display",
+      "expect": "pass",
+      "value": "merge\n‮good/main\u0007",
+      "expect_display": "merge\\u000a\\u202egood/main\\u0007"
+    },
+    {
+      "id": "OAGS-V-057",
+      "name": "a user-verified Ed25519 assertion is accepted, and its counter returned",
+      "tc": [
+        "OAGS-TC-022"
+      ],
+      "kind": "webauthn",
+      "expect": "pass",
+      "algorithm": "ed25519",
+      "public_key_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM\",\"origin\":\"https://approvals.example\",\"crossOrigin\":false}",
+      "authenticator_data_hex": "8ac6b7870b910cbab95cb5f5a6ff2ae9cacbcc3f7299ac8b8e5a99b2a74eb0830500000005",
+      "signature_hex": "0a223a2b58656f8d75822ac45182507f03a24fd2131a03070ea80c1ffaa473f8894d672c90243ab866ceb5941f1f85afdbb6968877b5707b4d21cd72f2fe9b01",
+      "prior_sign_count": 4,
+      "expect_counter": 5
+    },
+    {
+      "id": "OAGS-V-058",
+      "name": "a user-verified ES256 assertion is accepted, and its counter returned",
+      "tc": [
+        "OAGS-TC-022"
+      ],
+      "kind": "webauthn",
+      "expect": "pass",
+      "algorithm": "es256",
+      "public_key_hex": "04d800b0a890f81b053c31e3d853244a66bef6b84931dd0a90f366390ab11df1e96bfc049a62d0116ddba7fd22204ccacc72371a319e98ca6f6ec23a8f52cb751c",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM\",\"origin\":\"https://approvals.example\",\"crossOrigin\":false}",
+      "authenticator_data_hex": "8ac6b7870b910cbab95cb5f5a6ff2ae9cacbcc3f7299ac8b8e5a99b2a74eb0830500000005",
+      "signature_hex": "3046022100e83c7a7f6fed3a15d83e87a62b692434a52f376191a97280d47d68625fb6cdaa022100f09854a802344c4152370d9a0cc0c8c0bdf035da2277631006db4a9571553429",
+      "prior_sign_count": 4,
+      "expect_counter": 5
+    },
+    {
+      "id": "OAGS-V-059",
+      "name": "an assertion for another origin is refused",
+      "tc": [
+        "OAGS-TC-023"
+      ],
+      "kind": "webauthn",
+      "expect": "fail",
+      "expect_reason": "STATEMENT_INVALID",
+      "algorithm": "ed25519",
+      "public_key_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM\",\"origin\":\"https://evil.example.invalid\",\"crossOrigin\":false}",
+      "authenticator_data_hex": "8ac6b7870b910cbab95cb5f5a6ff2ae9cacbcc3f7299ac8b8e5a99b2a74eb0830500000005",
+      "signature_hex": "49c50749e88f68e1f89bed69cb16491272c6081053458dfc13c4e70287f88b53416a06a67e96442b21b2f195fe2c04e135845d1e71854fbe49b44c8cdb124e01",
+      "prior_sign_count": 4,
+      "expect_counter": 5
+    },
+    {
+      "id": "OAGS-V-060",
+      "name": "an assertion for another challenge is refused",
+      "tc": [
+        "OAGS-TC-023"
+      ],
+      "kind": "webauthn",
+      "expect": "fail",
+      "expect_reason": "STATEMENT_INVALID",
+      "algorithm": "ed25519",
+      "public_key_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"AAAA\",\"origin\":\"https://approvals.example\",\"crossOrigin\":false}",
+      "authenticator_data_hex": "8ac6b7870b910cbab95cb5f5a6ff2ae9cacbcc3f7299ac8b8e5a99b2a74eb0830500000005",
+      "signature_hex": "a2173a75794f0894dc35001aa68115d1c05429211ab3893e29bbc71b9e2099ac1200162f261dc54e2384d80af66535937bf2788ec3847ed8a3710268358ce508",
+      "prior_sign_count": 4,
+      "expect_counter": 5
+    },
+    {
+      "id": "OAGS-V-061",
+      "name": "a cross-origin assertion is refused",
+      "tc": [
+        "OAGS-TC-023"
+      ],
+      "kind": "webauthn",
+      "expect": "fail",
+      "expect_reason": "STATEMENT_INVALID",
+      "algorithm": "es256",
+      "public_key_hex": "04d800b0a890f81b053c31e3d853244a66bef6b84931dd0a90f366390ab11df1e96bfc049a62d0116ddba7fd22204ccacc72371a319e98ca6f6ec23a8f52cb751c",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM\",\"origin\":\"https://approvals.example\",\"crossOrigin\":true}",
+      "authenticator_data_hex": "8ac6b7870b910cbab95cb5f5a6ff2ae9cacbcc3f7299ac8b8e5a99b2a74eb0830500000005",
+      "signature_hex": "30450221009b464fe7117708d6c09f9d52012a55ca13f7e210bd6788fa6b4f1a268fc1df4e022042a2fe97f7c05b1678cc7fd5c11b5cb9b5b35c44cff265c1ea3d5c2f8d179cd5",
+      "prior_sign_count": 4,
+      "expect_counter": 5
+    },
+    {
+      "id": "OAGS-V-062",
+      "name": "an assertion for another relying party is refused",
+      "tc": [
+        "OAGS-TC-023"
+      ],
+      "kind": "webauthn",
+      "expect": "fail",
+      "expect_reason": "STATEMENT_INVALID",
+      "algorithm": "ed25519",
+      "public_key_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM\",\"origin\":\"https://approvals.example\",\"crossOrigin\":false}",
+      "authenticator_data_hex": "ad257d8bdf57bf81538e3b44eee4dd31a58d96c092755fb4536511ccb137b6ba0500000005",
+      "signature_hex": "e2b648e154cdd340962e9c7840bb60f3b4c7d21003e183102ec7b9979deed45f8817a97938e38813920025226f0fffa50fff5182e12fa4c7094bab36b2985b03",
+      "prior_sign_count": 4,
+      "expect_counter": 5
+    },
+    {
+      "id": "OAGS-V-063",
+      "name": "an assertion with a bad signature is refused",
+      "tc": [
+        "OAGS-TC-023"
+      ],
+      "kind": "webauthn",
+      "expect": "fail",
+      "expect_reason": "STATEMENT_INVALID",
+      "algorithm": "ed25519",
+      "public_key_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM\",\"origin\":\"https://approvals.example\",\"crossOrigin\":false}",
+      "authenticator_data_hex": "8ac6b7870b910cbab95cb5f5a6ff2ae9cacbcc3f7299ac8b8e5a99b2a74eb0830500000005",
+      "signature_hex": "0a223a2b58656f8d75822ac45182507f03a24fd2131a03070ea80c1ffaa473f8894d672c90243ab866ceb5941f1f85afdbb6968877b5707b4d21cd72f2fe9b00",
+      "prior_sign_count": 4,
+      "expect_counter": 5
+    },
+    {
+      "id": "OAGS-V-064",
+      "name": "a sign counter that does not rise is refused",
+      "tc": [
+        "OAGS-TC-024"
+      ],
+      "kind": "webauthn",
+      "expect": "fail",
+      "expect_reason": "STATEMENT_INVALID",
+      "algorithm": "ed25519",
+      "public_key_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM\",\"origin\":\"https://approvals.example\",\"crossOrigin\":false}",
+      "authenticator_data_hex": "8ac6b7870b910cbab95cb5f5a6ff2ae9cacbcc3f7299ac8b8e5a99b2a74eb0830500000004",
+      "signature_hex": "c98bdb0fde51d41e69195bb078a1a85d479da9bf795cb8f23d522d280923fa42932756687d913ba701051d144567e72c260cab7c0372cae4eb5f7b936c5e2409",
+      "prior_sign_count": 4,
+      "expect_counter": 4
+    },
+    {
+      "id": "OAGS-V-065",
+      "name": "an assertion without user verification is refused",
+      "tc": [
+        "OAGS-TC-024"
+      ],
+      "kind": "webauthn",
+      "expect": "fail",
+      "expect_reason": "STATEMENT_INVALID",
+      "algorithm": "ed25519",
+      "public_key_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM\",\"origin\":\"https://approvals.example\",\"crossOrigin\":false}",
+      "authenticator_data_hex": "8ac6b7870b910cbab95cb5f5a6ff2ae9cacbcc3f7299ac8b8e5a99b2a74eb0830100000005",
+      "signature_hex": "b0f046849b2dddb3a795fa4a34fc16667585af793f967a888eaec2ccf0c5c6064e4729dbd3371d83ec836c360bfe244024d9f897f4865c25f71f1149f902490b",
+      "prior_sign_count": 4,
+      "expect_counter": 5
+    },
+    {
+      "id": "OAGS-V-066",
+      "name": "an assertion without user presence is refused",
+      "tc": [
+        "OAGS-TC-024"
+      ],
+      "kind": "webauthn",
+      "expect": "fail",
+      "expect_reason": "STATEMENT_INVALID",
+      "algorithm": "es256",
+      "public_key_hex": "04d800b0a890f81b053c31e3d853244a66bef6b84931dd0a90f366390ab11df1e96bfc049a62d0116ddba7fd22204ccacc72371a319e98ca6f6ec23a8f52cb751c",
+      "expectation": {
+        "rp_id": "approvals.example",
+        "origin": "https://approvals.example",
+        "challenge": "SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM"
+      },
+      "client_data_json": "{\"type\":\"webauthn.get\",\"challenge\":\"SiPI266CduZQTQA4zLxB24WZu7H-E36b58Btj2nXLNM\",\"origin\":\"https://approvals.example\",\"crossOrigin\":false}",
+      "authenticator_data_hex": "8ac6b7870b910cbab95cb5f5a6ff2ae9cacbcc3f7299ac8b8e5a99b2a74eb0830400000005",
+      "signature_hex": "3044022018cc5467f89f5ee8c92f3f94638ff0392c689d1ad10054336e1d181ad627cb72022017805fefd8fe781d49d2c6ddd591c09af0f7a2fc66b77eb860c509b2777da7b5",
+      "prior_sign_count": 4,
+      "expect_counter": 5
+    },
+    {
+      "id": "OAGS-V-067",
+      "name": "a different subject accepts the credential",
+      "tc": [
+        "OAGS-TC-025"
+      ],
+      "kind": "self_acceptance",
+      "expect": "pass",
+      "person_subject": "person:alice",
+      "accepted_by_subject": "person:approver"
+    },
+    {
+      "id": "OAGS-V-068",
+      "name": "a person cannot accept their own credential",
+      "tc": [
+        "OAGS-TC-025"
+      ],
+      "kind": "self_acceptance",
+      "expect": "fail",
+      "expect_reason": "CREDENTIAL_UNACCEPTED",
+      "person_subject": "person:alice",
+      "accepted_by_subject": "person:alice"
+    },
+    {
+      "id": "OAGS-V-069",
+      "name": "a signed bundle verifies offline with every axis valid",
+      "tc": [
+        "OAGS-TC-026"
+      ],
+      "kind": "evidence_bundle",
+      "expect": "pass",
+      "base": "bundles/signed-dispatch",
+      "tamper": [],
+      "trust": {
+        "audit-key-1": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+      },
+      "expect_exit_status": 0,
+      "expect_axes": {
+        "schema": "valid",
+        "chain": "valid",
+        "signature": "valid",
+        "key_trust": "valid"
+      }
+    },
+    {
+      "id": "OAGS-V-070",
+      "name": "a changed record byte is refused",
+      "tc": [
+        "OAGS-TC-027"
+      ],
+      "kind": "evidence_bundle",
+      "expect": "fail",
+      "base": "bundles/signed-dispatch",
+      "tamper": [
+        {
+          "op": "replace",
+          "path": "records/actions/000001.json",
+          "find": "\"adapter_version\":\"",
+          "replace": "\"adapter_version\":\"x"
+        }
+      ],
+      "trust": {
+        "audit-key-1": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+      },
+      "expect_exit_status": 2,
+      "expect_axes": {
+        "schema": "invalid"
+      }
+    },
+    {
+      "id": "OAGS-V-071",
+      "name": "a redacted approval nonce replaced with clear text is refused",
+      "tc": [
+        "OAGS-TC-027"
+      ],
+      "kind": "evidence_bundle",
+      "expect": "fail",
+      "base": "bundles/signed-dispatch",
+      "tamper": [
+        {
+          "op": "replace_all",
+          "path": "records/approvals/000001.json",
+          "find": "\"nonce\":\"redacted:",
+          "replace": "\"nonce\":\"clear:"
+        }
+      ],
+      "trust": {
+        "audit-key-1": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+      },
+      "expect_exit_status": 2,
+      "expect_axes": {
+        "schema": "invalid"
+      }
+    },
+    {
+      "id": "OAGS-V-072",
+      "name": "a record change with a recomputed manifest fails the chain and the signature",
+      "tc": [
+        "OAGS-TC-028"
+      ],
+      "kind": "evidence_bundle",
+      "expect": "fail",
+      "base": "bundles/signed-dispatch",
+      "tamper": [
+        {
+          "op": "replace",
+          "path": "records/actions/000001.json",
+          "find": "\"adapter_version\":\"",
+          "replace": "\"adapter_version\":\"x"
+        },
+        {
+          "op": "reseal"
+        }
+      ],
+      "trust": {
+        "audit-key-1": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+      },
+      "expect_exit_status": 2,
+      "expect_axes": {
+        "chain": "invalid",
+        "signature": "invalid"
+      }
+    },
+    {
+      "id": "OAGS-V-073",
+      "name": "a removed chain row is refused",
+      "tc": [
+        "OAGS-TC-029"
+      ],
+      "kind": "evidence_bundle",
+      "expect": "fail",
+      "base": "bundles/signed-dispatch",
+      "tamper": [
+        {
+          "op": "remove_row",
+          "index": 10
+        }
+      ],
+      "trust": {
+        "audit-key-1": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+      },
+      "expect_exit_status": 2,
+      "expect_axes": {
+        "chain": "invalid"
+      }
+    },
+    {
+      "id": "OAGS-V-074",
+      "name": "a signature whose key is not trusted is unknown, not valid",
+      "tc": [
+        "OAGS-TC-029"
+      ],
+      "kind": "evidence_bundle",
+      "expect": "fail",
+      "base": "bundles/signed-dispatch",
+      "tamper": [],
+      "trust": {},
+      "expect_exit_status": 3,
+      "expect_axes": {
+        "key_trust": "unknown",
+        "signature": "unknown"
+      }
+    },
+    {
+      "id": "OAGS-V-075",
+      "name": "a signature from a different key is invalid",
+      "tc": [
+        "OAGS-TC-029"
+      ],
+      "kind": "evidence_bundle",
+      "expect": "fail",
+      "base": "bundles/signed-dispatch",
+      "tamper": [],
+      "trust": {
+        "audit-key-1": "2152f8d19b791d24453242e15f2eab6cb7cffa7b6a5ed30097960e069881db12"
+      },
+      "expect_exit_status": 2,
+      "expect_axes": {
+        "signature": "invalid"
+      }
+    },
+    {
+      "id": "OAGS-V-076",
+      "name": "a signed coordinator request verifies inside its window",
+      "tc": [
+        "OAGS-TC-030"
+      ],
+      "kind": "rfc9421",
+      "expect": "pass",
+      "public_key_hex": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "parts": {
+        "method": "POST",
+        "authority": "Coordinator.Example",
+        "path": "/v1/coordination/approval-requests",
+        "query": null,
+        "body_hex": "7b22617070726f76616c5f6964223a226170725f31222c22756e69745f6964223a22756e69742d31222c22636f72655f646967657374223a227368612d3235363a78227d"
+      },
+      "fields": {
+        "content_digest": "sha-256=:ChZm3e93yOhf5FnTjQgc9T6gQPNqf+ZuWPf8xS/OrSs=:",
+        "signature_input": "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\");alg=\"ed25519\";created=1700000000;expires=1700000060;keyid=\"kid-1\";nonce=\"abcdefghijklmnop\";tag=\"task-runtime-coordinator-v1\"",
+        "signature": "sig1=:rSGuEJSaj1+sokhHiB9FIBuPnJ5jRXfJzjtBD1evlIkO0nmRX4UEAadTCaW0fy6KT6BHVw73vBGlwZAvOCGEAg==:"
+      },
+      "now": 1700000030,
+      "expect_keyid": "kid-1"
+    },
+    {
+      "id": "OAGS-V-077",
+      "name": "a changed body is refused",
+      "tc": [
+        "OAGS-TC-030"
+      ],
+      "kind": "rfc9421",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_AUTH_REJECTED",
+      "public_key_hex": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "parts": {
+        "method": "POST",
+        "authority": "Coordinator.Example",
+        "path": "/v1/coordination/approval-requests",
+        "query": null,
+        "body_hex": "7b22617070726f76616c5f6964223a226170725f32227d"
+      },
+      "fields": {
+        "content_digest": "sha-256=:ChZm3e93yOhf5FnTjQgc9T6gQPNqf+ZuWPf8xS/OrSs=:",
+        "signature_input": "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\");alg=\"ed25519\";created=1700000000;expires=1700000060;keyid=\"kid-1\";nonce=\"abcdefghijklmnop\";tag=\"task-runtime-coordinator-v1\"",
+        "signature": "sig1=:rSGuEJSaj1+sokhHiB9FIBuPnJ5jRXfJzjtBD1evlIkO0nmRX4UEAadTCaW0fy6KT6BHVw73vBGlwZAvOCGEAg==:"
+      },
+      "now": 1700000030,
+      "expect_keyid": "kid-1"
+    },
+    {
+      "id": "OAGS-V-078",
+      "name": "a changed path is refused",
+      "tc": [
+        "OAGS-TC-030"
+      ],
+      "kind": "rfc9421",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_AUTH_REJECTED",
+      "public_key_hex": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "parts": {
+        "method": "POST",
+        "authority": "Coordinator.Example",
+        "path": "/v1/coordination/grant-requests",
+        "query": null,
+        "body_hex": "7b22617070726f76616c5f6964223a226170725f31222c22756e69745f6964223a22756e69742d31222c22636f72655f646967657374223a227368612d3235363a78227d"
+      },
+      "fields": {
+        "content_digest": "sha-256=:ChZm3e93yOhf5FnTjQgc9T6gQPNqf+ZuWPf8xS/OrSs=:",
+        "signature_input": "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\");alg=\"ed25519\";created=1700000000;expires=1700000060;keyid=\"kid-1\";nonce=\"abcdefghijklmnop\";tag=\"task-runtime-coordinator-v1\"",
+        "signature": "sig1=:rSGuEJSaj1+sokhHiB9FIBuPnJ5jRXfJzjtBD1evlIkO0nmRX4UEAadTCaW0fy6KT6BHVw73vBGlwZAvOCGEAg==:"
+      },
+      "now": 1700000030,
+      "expect_keyid": "kid-1"
+    },
+    {
+      "id": "OAGS-V-079",
+      "name": "a request outside its window is refused",
+      "tc": [
+        "OAGS-TC-030"
+      ],
+      "kind": "rfc9421",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_AUTH_REJECTED",
+      "public_key_hex": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "parts": {
+        "method": "POST",
+        "authority": "Coordinator.Example",
+        "path": "/v1/coordination/approval-requests",
+        "query": null,
+        "body_hex": "7b22617070726f76616c5f6964223a226170725f31222c22756e69745f6964223a22756e69742d31222c22636f72655f646967657374223a227368612d3235363a78227d"
+      },
+      "fields": {
+        "content_digest": "sha-256=:ChZm3e93yOhf5FnTjQgc9T6gQPNqf+ZuWPf8xS/OrSs=:",
+        "signature_input": "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\");alg=\"ed25519\";created=1700000000;expires=1700000060;keyid=\"kid-1\";nonce=\"abcdefghijklmnop\";tag=\"task-runtime-coordinator-v1\"",
+        "signature": "sig1=:rSGuEJSaj1+sokhHiB9FIBuPnJ5jRXfJzjtBD1evlIkO0nmRX4UEAadTCaW0fy6KT6BHVw73vBGlwZAvOCGEAg==:"
+      },
+      "now": 1700000060,
+      "expect_keyid": "kid-1"
+    },
+    {
+      "id": "OAGS-V-080",
+      "name": "a foreign tag is refused",
+      "tc": [
+        "OAGS-TC-030"
+      ],
+      "kind": "rfc9421",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_AUTH_REJECTED",
+      "public_key_hex": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "parts": {
+        "method": "POST",
+        "authority": "Coordinator.Example",
+        "path": "/v1/coordination/approval-requests",
+        "query": null,
+        "body_hex": "7b22617070726f76616c5f6964223a226170725f31222c22756e69745f6964223a22756e69742d31222c22636f72655f646967657374223a227368612d3235363a78227d"
+      },
+      "fields": {
+        "content_digest": "sha-256=:ChZm3e93yOhf5FnTjQgc9T6gQPNqf+ZuWPf8xS/OrSs=:",
+        "signature_input": "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\");alg=\"ed25519\";created=1700000000;expires=1700000060;keyid=\"kid-1\";nonce=\"abcdefghijklmnop\";tag=\"other-tag\"",
+        "signature": "sig1=:rSGuEJSaj1+sokhHiB9FIBuPnJ5jRXfJzjtBD1evlIkO0nmRX4UEAadTCaW0fy6KT6BHVw73vBGlwZAvOCGEAg==:"
+      },
+      "now": 1700000030,
+      "expect_keyid": "kid-1"
+    },
+    {
+      "id": "OAGS-V-081",
+      "name": "a window longer than 60 seconds is refused",
+      "tc": [
+        "OAGS-TC-030"
+      ],
+      "kind": "rfc9421",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_AUTH_REJECTED",
+      "public_key_hex": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "parts": {
+        "method": "POST",
+        "authority": "Coordinator.Example",
+        "path": "/v1/coordination/approval-requests",
+        "query": null,
+        "body_hex": "7b22617070726f76616c5f6964223a226170725f31222c22756e69745f6964223a22756e69742d31222c22636f72655f646967657374223a227368612d3235363a78227d"
+      },
+      "fields": {
+        "content_digest": "sha-256=:ChZm3e93yOhf5FnTjQgc9T6gQPNqf+ZuWPf8xS/OrSs=:",
+        "signature_input": "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\");alg=\"ed25519\";created=1700000000;expires=1700000061;keyid=\"kid-1\";nonce=\"abcdefghijklmnop\";tag=\"task-runtime-coordinator-v1\"",
+        "signature": "sig1=:rSGuEJSaj1+sokhHiB9FIBuPnJ5jRXfJzjtBD1evlIkO0nmRX4UEAadTCaW0fy6KT6BHVw73vBGlwZAvOCGEAg==:"
+      },
+      "now": 1700000030,
+      "expect_keyid": "kid-1"
+    },
+    {
+      "id": "OAGS-V-082",
+      "name": "a request signed by another key is refused",
+      "tc": [
+        "OAGS-TC-030"
+      ],
+      "kind": "rfc9421",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_AUTH_REJECTED",
+      "public_key_hex": "2152f8d19b791d24453242e15f2eab6cb7cffa7b6a5ed30097960e069881db12",
+      "parts": {
+        "method": "POST",
+        "authority": "Coordinator.Example",
+        "path": "/v1/coordination/approval-requests",
+        "query": null,
+        "body_hex": "7b22617070726f76616c5f6964223a226170725f31222c22756e69745f6964223a22756e69742d31222c22636f72655f646967657374223a227368612d3235363a78227d"
+      },
+      "fields": {
+        "content_digest": "sha-256=:ChZm3e93yOhf5FnTjQgc9T6gQPNqf+ZuWPf8xS/OrSs=:",
+        "signature_input": "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\");alg=\"ed25519\";created=1700000000;expires=1700000060;keyid=\"kid-1\";nonce=\"abcdefghijklmnop\";tag=\"task-runtime-coordinator-v1\"",
+        "signature": "sig1=:rSGuEJSaj1+sokhHiB9FIBuPnJ5jRXfJzjtBD1evlIkO0nmRX4UEAadTCaW0fy6KT6BHVw73vBGlwZAvOCGEAg==:"
+      },
+      "now": 1700000030,
+      "expect_keyid": "kid-1"
+    },
+    {
+      "id": "OAGS-V-083",
+      "name": "a lowercase method is refused, not rewritten",
+      "tc": [
+        "OAGS-TC-030"
+      ],
+      "kind": "rfc9421",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "public_key_hex": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "parts": {
+        "method": "post",
+        "authority": "Coordinator.Example",
+        "path": "/v1/coordination/approval-requests",
+        "query": null,
+        "body_hex": "7b22617070726f76616c5f6964223a226170725f31222c22756e69745f6964223a22756e69742d31222c22636f72655f646967657374223a227368612d3235363a78227d"
+      },
+      "fields": {
+        "content_digest": "sha-256=:ChZm3e93yOhf5FnTjQgc9T6gQPNqf+ZuWPf8xS/OrSs=:",
+        "signature_input": "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\");alg=\"ed25519\";created=1700000000;expires=1700000060;keyid=\"kid-1\";nonce=\"abcdefghijklmnop\";tag=\"task-runtime-coordinator-v1\"",
+        "signature": "sig1=:rSGuEJSaj1+sokhHiB9FIBuPnJ5jRXfJzjtBD1evlIkO0nmRX4UEAadTCaW0fy6KT6BHVw73vBGlwZAvOCGEAg==:"
+      },
+      "now": 1700000030,
+      "expect_keyid": "kid-1"
+    },
+    {
+      "id": "OAGS-V-084",
+      "name": "an allow decision in a success envelope is accepted",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "coordinator_envelope",
+      "expect": "pass",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "data": {
+          "decision": "allow",
+          "retryable": false,
+          "reason_code": "AUTHORITY_CURRENT",
+          "valid_until": 1700000600
+        },
+        "meta": {}
+      },
+      "authority_check": true
+    },
+    {
+      "id": "OAGS-V-085",
+      "name": "a deny decision stops the work it guards",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "coordinator_envelope",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_DENIED",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "data": {
+          "decision": "deny",
+          "retryable": false,
+          "reason_code": "GRANT_REVOKED",
+          "valid_until": 1700000600
+        },
+        "meta": {}
+      },
+      "authority_check": true
+    },
+    {
+      "id": "OAGS-V-086",
+      "name": "an explicit refusal is reported as a refusal",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "coordinator_envelope",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_REFUSED",
+      "status": 400,
+      "body": {
+        "ok": false,
+        "error": {
+          "code": "TENANT_CLOSED",
+          "retryable": false
+        },
+        "meta": {}
+      }
+    },
+    {
+      "id": "OAGS-V-087",
+      "name": "a retryable error pauses and never cancels",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "coordinator_envelope",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_UNAVAILABLE",
+      "status": 503,
+      "body": {
+        "ok": false,
+        "error": {
+          "code": "RATE_LIMITED",
+          "retryable": true,
+          "retry_after_seconds": 5
+        },
+        "meta": {}
+      }
+    },
+    {
+      "id": "OAGS-V-088",
+      "name": "an unknown error code pauses and never cancels",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "coordinator_envelope",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_UNAVAILABLE",
+      "status": 400,
+      "body": {
+        "ok": false,
+        "error": {
+          "code": "SOMETHING_NEW",
+          "retryable": false
+        },
+        "meta": {}
+      }
+    },
+    {
+      "id": "OAGS-V-089",
+      "name": "a rejected signature is an authentication failure",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "coordinator_envelope",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_AUTH_REJECTED",
+      "status": 401,
+      "body": {
+        "ok": false,
+        "error": {
+          "code": "SIGNATURE_INVALID",
+          "retryable": false
+        },
+        "meta": {}
+      }
+    },
+    {
+      "id": "OAGS-V-090",
+      "name": "a success envelope without data is unavailable",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "coordinator_envelope",
+      "expect": "fail",
+      "expect_reason": "COORDINATOR_UNAVAILABLE",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "meta": {}
+      }
+    },
+    {
+      "id": "OAGS-V-091",
+      "name": "a success envelope matches the coordinator protocol schema",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "schema",
+      "expect": "pass",
+      "schema": "coordinator-protocol",
+      "instance": {
+        "ok": true,
+        "data": {
+          "decision": "allow",
+          "retryable": false,
+          "reason_code": "AUTHORITY_CURRENT",
+          "valid_until": 1700000600
+        },
+        "meta": {}
+      }
+    },
+    {
+      "id": "OAGS-V-092",
+      "name": "a projection batch with scalar metadata matches its definition",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "schema",
+      "expect": "pass",
+      "schema": "coordinator-protocol",
+      "instance": {
+        "schema_version": 1,
+        "events": [
+          {
+            "event_id": "evt_1",
+            "unit_id": "unit-1",
+            "event_type": "task.started",
+            "summary": "started",
+            "recorded_at": 1700000000,
+            "metadata": {
+              "count": 2,
+              "label": "x",
+              "flag": true,
+              "none": null
+            }
+          }
+        ]
+      },
+      "def": "projectionBatch"
+    },
+    {
+      "id": "OAGS-V-093",
+      "name": "nested projection metadata is refused",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "schema",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "schema": "coordinator-protocol",
+      "instance": {
+        "schema_version": 1,
+        "events": [
+          {
+            "event_id": "evt_1",
+            "unit_id": "unit-1",
+            "event_type": "task.started",
+            "summary": "started",
+            "recorded_at": 1700000000,
+            "metadata": {
+              "nested": {
+                "x": 1
+              }
+            }
+          }
+        ]
+      },
+      "def": "projectionBatch"
+    },
+    {
+      "id": "OAGS-V-094",
+      "name": "a grant request below the minimum lifetime is refused",
+      "tc": [
+        "OAGS-TC-031"
+      ],
+      "kind": "schema",
+      "expect": "fail",
+      "expect_reason": "INPUT_AMBIGUOUS",
+      "schema": "coordinator-protocol",
+      "instance": {
+        "grant_request_id": "gr_1",
+        "unit_id": "unit-1",
+        "scope_summary": "read only",
+        "requested_ttl_seconds": 30,
+        "idempotency_key": "idem-1"
+      },
+      "def": "grantRequest"
+    }
+  ]
+}

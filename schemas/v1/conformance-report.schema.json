@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oags.dev/schemas/v1/conformance-report.schema.json",
+  "title": "OAGS conformance report, version 1",
+  "description": "The report that oags_conformance.py verify-offline writes. It is RFC 8785 canonical JSON. The case identifiers are unique and in identifier order, and the summary counts equal the counts of the rows. A consumer checks those two rules, because this schema cannot state them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cases",
+    "format",
+    "oags_version",
+    "runner",
+    "schemas",
+    "summary",
+    "vectors"
+  ],
+  "properties": {
+    "format": {
+      "const": "oags-conformance-report-v1"
+    },
+    "oags_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "runner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "schemas": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "detail",
+          "name",
+          "status"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "task-authority",
+              "approval-binding",
+              "evidence-bundle-manifest",
+              "coordinator-protocol",
+              "substrate-admission",
+              "conformance-report"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 31,
+      "maxItems": 31,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "detail",
+          "id",
+          "status",
+          "vectors"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^OAGS-TC-(00[1-9]|0[1-2][0-9]|030|031)$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "vectors": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        }
+      }
+    },
+    "vectors": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "detail",
+          "id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^OAGS-V-[0-9]{3,5}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cases_passed",
+        "cases_total",
+        "conformant",
+        "schemas_passed",
+        "schemas_total",
+        "vectors_passed",
+        "vectors_total"
+      ],
+      "properties": {
+        "cases_total": {
+          "const": 31
+        },
+        "cases_passed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "vectors_total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "vectors_passed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "schemas_total": {
+          "const": 6
+        },
+        "schemas_passed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "conformant": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
