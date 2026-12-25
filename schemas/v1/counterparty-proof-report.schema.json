@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oags.dev/schemas/v1/counterparty-proof-report.schema.json",
+  "title": "OAGS counterparty verification report, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile",
+    "org_id",
+    "verdict",
+    "signer_key_id",
+    "signer_key_fingerprint",
+    "completeness",
+    "revocation_freshness",
+    "threshold_attestation",
+    "expected_head_matched",
+    "source_manifest_digest",
+    "source_chain_head",
+    "outcomes",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "profile": {
+      "const": "counterparty_disclosure"
+    },
+    "org_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^org_[0-9a-f]{32}(?![\\s\\S])"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "signer_attested",
+        "invalid",
+        "untrusted_key",
+        "unsupported_version",
+        "fault",
+        "attenuation_unverified"
+      ]
+    },
+    "signer_key_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,64}(?![\\s\\S])"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "signer_key_fingerprint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "completeness": {
+      "const": "unknown"
+    },
+    "revocation_freshness": {
+      "const": "unknown_offline"
+    },
+    "threshold_attestation": {
+      "const": "signer_attested"
+    },
+    "expected_head_matched": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "source_manifest_digest": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_chain_head": {
+      "$ref": "#/$defs/head"
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/outcome"
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "signature_invalid",
+          "signature_missing",
+          "key_untrusted",
+          "org_mismatch",
+          "purpose_mismatch",
+          "digest_mismatch",
+          "canonical_mismatch",
+          "expected_head_mismatch",
+          "ancestor_missing",
+          "policy_digest_mismatch",
+          "attenuation_widened",
+          "approver_count_mismatch",
+          "org_policy_inconsistent",
+          "unsupported_version",
+          "io_or_symlink_fault",
+          "resource_limit_exceeded"
+        ]
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "verdict": {
+          "const": "signer_attested"
+        },
+        "outcomes": {
+          "minItems": 1,
+          "items": {
+            "properties": {
+              "attenuation_status": {
+                "enum": [
+                  "disclosed_fields_consistent",
+                  "not_applicable"
+                ]
+              }
+            }
+          }
+        },
+        "org_id": {
+          "type": "string"
+        },
+        "signer_key_id": {
+          "type": "string"
+        },
+        "signer_key_fingerprint": {
+          "type": "string"
+        },
+        "source_manifest_digest": {
+          "type": "string"
+        },
+        "expected_head_matched": {
+          "enum": [
+            true,
+            null
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "verdict": {
+          "enum": [
+            "invalid",
+            "untrusted_key",
+            "unsupported_version",
+            "fault"
+          ]
+        },
+        "outcomes": {
+          "maxItems": 0
+        }
+      }
+    },
+    {
+      "properties": {
+        "verdict": {
+          "const": "attenuation_unverified"
+        },
+        "outcomes": {
+          "not": {
+            "items": {
+              "properties": {
+                "attenuation_status": {
+                  "enum": [
+                    "disclosed_fields_consistent",
+                    "not_applicable"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "org_id": {
+          "type": "string"
+        },
+        "signer_key_id": {
+          "type": "string"
+        },
+        "signer_key_fingerprint": {
+          "type": "string"
+        },
+        "source_manifest_digest": {
+          "type": "string"
+        },
+        "expected_head_matched": {
+          "enum": [
+            true,
+            null
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha-256:[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "method": {
+      "type": "string",
+      "pattern": "^(?:merge|mcp\\.[a-z0-9_-]{1,32}\\.[a-z0-9_-]{1,32})(?![\\s\\S])"
+    },
+    "head": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seq",
+            "hash"
+          ],
+          "properties": {
+            "seq": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "hash": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "grantId": {
+      "type": "string",
+      "pattern": "^grt_[0-9a-f]{32}(?![\\s\\S])"
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "grant_id",
+        "method",
+        "runtime_outcome",
+        "approver_count",
+        "policy_check_stage",
+        "attenuation_status",
+        "org_policy_revision",
+        "org_budget_ceiling"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "pattern": "^act_[0-9a-f]{32}(?![\\s\\S])"
+        },
+        "grant_id": {
+          "$ref": "#/$defs/grantId"
+        },
+        "method": {
+          "$ref": "#/$defs/method"
+        },
+        "runtime_outcome": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "denied",
+            "reconcile_needed",
+            "cancelled"
+          ]
+        },
+        "approver_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "policy_check_stage": {
+          "enum": [
+            "commit_marker",
+            "intent_recorded"
+          ]
+        },
+        "attenuation_status": {
+          "enum": [
+            "disclosed_fields_consistent",
+            "not_applicable",
+            "unverified"
+          ]
+        },
+        "org_policy_revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "org_budget_ceiling": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

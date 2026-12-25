@@ -49,7 +49,7 @@ jobs:
 
       - name: Run the test suite
         run: |
-          python3 -m unittest conformance/tests/test_oags_conformance.py tests/test_repository.py tests/test_reference_verifier.py -v
+          python3 -m unittest conformance/tests/test_oags_conformance.py tests/test_repository.py tests/test_reference_verifier.py tests/test_counterparty.py -v
           (cd implementations/reference-verifier && python3 -m unittest test_oags_verify.py -v)
 
       - name: Check the vector generator is reproducible

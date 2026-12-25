@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oags.dev/schemas/v1/counterparty-disclosure.schema.json",
+  "title": "OAGS counterparty disclosure, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "org_id",
+    "profile",
+    "disclosure_id",
+    "task_id",
+    "exported_at",
+    "software_version",
+    "source_manifest_digest",
+    "source_chain_head",
+    "grant_lineage",
+    "outcomes",
+    "disclosure_digest",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^org_[0-9a-f]{32}(?![\\s\\S])"
+    },
+    "profile": {
+      "const": "counterparty_disclosure"
+    },
+    "disclosure_id": {
+      "type": "string",
+      "pattern": "^dsc_[0-9a-f]{32}(?![\\s\\S])"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9a-f]{32}(?![\\s\\S])"
+    },
+    "exported_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "software_version": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._+-]{0,63}$",
+      "not": {
+        "pattern": "\\s|^(?:[a-z0-9-]+\\.)+[a-z]{2,}\\.?$"
+      }
+    },
+    "source_manifest_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "source_chain_head": {
+      "$ref": "#/$defs/head"
+    },
+    "grant_lineage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/grant"
+      },
+      "minItems": 1,
+      "maxItems": 9
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/outcome"
+      },
+      "minItems": 1
+    },
+    "disclosure_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_id",
+        "ed25519_hex"
+      ],
+      "properties": {
+        "key_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,64}(?![\\s\\S])"
+        },
+        "ed25519_hex": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha-256:[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "method": {
+      "type": "string",
+      "pattern": "^(?:merge|mcp\\.[a-z0-9_-]{1,32}\\.[a-z0-9_-]{1,32})(?![\\s\\S])"
+    },
+    "head": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seq",
+            "hash"
+          ],
+          "properties": {
+            "seq": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "hash": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "grantId": {
+      "type": "string",
+      "pattern": "^grt_[0-9a-f]{32}(?![\\s\\S])"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])"
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grant_id",
+        "parent_grant_id",
+        "root_grant_id",
+        "depth",
+        "not_before",
+        "expires_at",
+        "policy_digest",
+        "org_unit_id",
+        "budget_limits",
+        "actions"
+      ],
+      "properties": {
+        "grant_id": {
+          "$ref": "#/$defs/grantId"
+        },
+        "parent_grant_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/grantId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "root_grant_id": {
+          "$ref": "#/$defs/grantId"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "not_before": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "policy_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "org_unit_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^ou_[0-9a-f]{32}(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget_limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "operations": {
+              "$ref": "#/$defs/budgetLimit"
+            },
+            "tokens": {
+              "$ref": "#/$defs/budgetLimit"
+            },
+            "usd_cents": {
+              "$ref": "#/$defs/budgetLimit"
+            },
+            "budget_units": {
+              "$ref": "#/$defs/budgetLimit"
+            }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/method"
+          }
+        }
+      }
+    },
+    "orgPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_revision",
+        "bundle_sha256",
+        "org_unit_id",
+        "org_budget_ceiling",
+        "satisfied_threshold_ids"
+      ],
+      "properties": {
+        "policy_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "bundle_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "org_unit_id": {
+          "type": "string",
+          "pattern": "^ou_[0-9a-f]{32}(?![\\s\\S])"
+        },
+        "org_budget_ceiling": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "satisfied_threshold_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^tr_[0-9a-f]{32}(?![\\s\\S])"
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "grant_id",
+        "method",
+        "runtime_outcome",
+        "approver_count",
+        "policy_check_stage",
+        "approver_refs",
+        "org_policy",
+        "receipt_digest"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "pattern": "^act_[0-9a-f]{32}(?![\\s\\S])"
+        },
+        "grant_id": {
+          "$ref": "#/$defs/grantId"
+        },
+        "method": {
+          "$ref": "#/$defs/method"
+        },
+        "runtime_outcome": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "denied",
+            "reconcile_needed",
+            "cancelled"
+          ]
+        },
+        "approver_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "policy_check_stage": {
+          "enum": [
+            "commit_marker",
+            "intent_recorded"
+          ]
+        },
+        "approver_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "uniqueItems": true
+        },
+        "org_policy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/orgPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "budgetLimit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}
